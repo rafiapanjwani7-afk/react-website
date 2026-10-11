@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #230608;
+  --color-secondary: #E0C9B2;
+  --color-accent: #D6A172;
+  --color-dark: #111111;
+  --color-light: #FAF7F2;
+  --color-muted: #8A8178;
+}
+
+@layer base {
+  body {
+    @apply bg-light text-primary font-sans transition-colors duration-300;
+  }
+  
+  html.dark body {
+    @apply bg-dark text-secondary;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-muted rounded;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  @apply bg-primary rounded;
+}
+/* Custom Swiper Styles for LUMORA Hero */
+.lumora-hero-swiper .swiper-button-next,
+.lumora-hero-swiper .swiper-button-prev {
+  color: #D6A172 !important;
+  transition: transform 0.2s ease;
+}
+
+.lumora-hero-swiper .swiper-button-next:hover,
+.lumora-hero-swiper .swiper-button-prev:hover {
+  transform: scale(1.15);
+}
+
+.lumora-hero-swiper .swiper-pagination-bullet-active {
+  background-color: #D6A172 !important;
+  width: 24px !important;
+  border-radius: 4px !important;
+}
+
+.lumora-hero-swiper .swiper-pagination-bullet {
+  background-color: #FAF7F2;
+  opacity: 0.6;
+}
