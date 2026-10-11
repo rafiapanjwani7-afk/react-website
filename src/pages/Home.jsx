@@ -147,10 +147,10 @@ const Home = () => {
                 onError={(e) => {
                   // Fallback if local image is missing
                   e.target.src = index === 0 
-                    ? "https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?q=80&w=800" 
+                    ? "/src/assets/men-img.png" 
                     : index === 1 
-                    ? "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800" 
-                    : "https://images.unsplash.com/photo-1523206489230-c012c64b2b48?q=80&w=800";
+                    ? "/src/assets/women-img.png" 
+                    : "/src/assets/accessories-img.png";
                 }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#230608]/80 via-transparent to-transparent group-hover:from-[#230608]/90 transition-colors duration-300"></div>

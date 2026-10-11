@@ -1,21 +1,51 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const Footer = () => {
+  const footerRef = useRef(null);
+
+  useEffect(() => {
+    let ctx = gsap.context(() => {
+      gsap.fromTo(
+        '.footer-col',
+        { opacity: 0, y: 30 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 1,
+          stagger: 0.15,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: footerRef.current,
+            start: 'top 85%',
+            toggleActions: 'play none none none',
+          },
+        }
+      );
+    }, footerRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <footer className="bg-primary text-light dark:bg-dark dark:text-secondary pt-16 pb-8">
-      <div className="container mx-auto px-4 md:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
-          {/* Brand */}
-          <div className="col-span-1 md:col-span-1">
-            <Link to="/" className="text-2xl font-bold tracking-widest uppercase mb-4 block">
+    <footer ref={footerRef} className="bg-primary text-light dark:bg-dark dark:text-secondary pt-16 pb-8 border-t border-[#E0C9B2]/20 dark:border-[#453737]">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 mb-12">
+          
+          {/* Brand & Socials */}
+          <div className="footer-col sm:col-span-2 lg:col-span-1 space-y-4">
+            <Link to="/" className="text-2xl font-serif font-bold tracking-widest uppercase block text-accent">
               LUMORA
             </Link>
-            <p className="text-sm text-light/80 dark:text-secondary/80 mb-6 max-w-xs font-light">
-              Discover your signature style with our premium collection of fashion and accessories.
+            <p className="text-xs sm:text-sm text-light/80 dark:text-secondary/80 max-w-xs font-light leading-relaxed">
+              Discover your signature style with our premium collection of fashion and haute couture accessories.
             </p>
-            {/* Social Icons (FontAwesome style SVG) */}
-            <div className="flex space-x-3">
+            {/* Social Icons */}
+            <div className="flex flex-wrap gap-3 pt-2">
               {/* Instagram */}
               <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="w-9 h-9 flex items-center justify-center bg-white/5 hover:bg-accent hover:text-primary rounded-full transition-colors" aria-label="Instagram">
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -44,34 +74,53 @@ const Footer = () => {
           </div>
 
           {/* Quick Links */}
-          <div>
-            <h3 className="text-lg font-semibold mb-4 text-accent uppercase tracking-wider text-xs">Quick Links</h3>
-            <ul className="space-y-2">
-              <li><Link to="/" className="hover:text-accent transition-colors text-sm">Home</Link></li>
-              <li><Link to="/shop" className="hover:text-accent transition-colors text-sm">Shop All</Link></li>
-              <li><Link to="/about" className="hover:text-accent transition-colors text-sm">About Us</Link></li>
-              <li><Link to="/shop?category=Men" className="hover:text-accent transition-colors text-sm">Men's Collection</Link></li>
-              <li><Link to="/shop?category=Women" className="hover:text-accent transition-colors text-sm">Women's Collection</Link></li>
-              <li><Link to="/shop?category=Accessories" className="hover:text-accent transition-colors text-sm">Accessories</Link></li>
+          <div className="footer-col space-y-4">
+            <h3 className="font-semibold text-accent uppercase tracking-widest text-xs">Quick Links</h3>
+            <ul className="space-y-2.5">
+              <li><Link to="/" className="hover:text-accent transition-colors text-xs sm:text-sm">Home</Link></li>
+              <li><Link to="/shop" className="hover:text-accent transition-colors text-xs sm:text-sm">Shop All</Link></li>
+              <li><Link to="/about" className="hover:text-accent transition-colors text-xs sm:text-sm">About Us</Link></li>
+              <li><Link to="/shop/men" className="hover:text-accent transition-colors text-xs sm:text-sm">Men's Collection</Link></li>
+              <li><Link to="/shop/women" className="hover:text-accent transition-colors text-xs sm:text-sm">Women's Collection</Link></li>
+              <li><Link to="/shop/accessories" className="hover:text-accent transition-colors text-xs sm:text-sm">Accessories</Link></li>
             </ul>
           </div>
 
           {/* Customer Service */}
-          <div>
-            <h3 className="text-lg font-semibold mb-4 text-accent uppercase tracking-wider text-xs">Customer Care</h3>
-            <ul className="space-y-2">
-              <li><Link to="/contact" className="hover:text-accent transition-colors text-sm">Contact Us</Link></li>
-              <li><a href="#" className="hover:text-accent transition-colors text-sm">Shipping Policy</a></li>
-              <li><a href="#" className="hover:text-accent transition-colors text-sm">Returns & Exchanges</a></li>
-              <li><Link to="/contact" className="hover:text-accent transition-colors text-sm">FAQ</Link></li>
-              <li><a href="#" className="hover:text-accent transition-colors text-sm">Size Guide</a></li>
+          <div className="footer-col space-y-4">
+            <h3 className="font-semibold text-accent uppercase tracking-widest text-xs">Customer Care</h3>
+            <ul className="space-y-2.5">
+              <li><Link to="/contact" className="hover:text-accent transition-colors text-xs sm:text-sm">Contact Us</Link></li>
+              <li><a href="#" className="hover:text-accent transition-colors text-xs sm:text-sm">Shipping Policy</a></li>
+              <li><a href="#" className="hover:text-accent transition-colors text-xs sm:text-sm">Returns &amp; Exchanges</a></li>
+              <li><Link to="/contact" className="hover:text-accent transition-colors text-xs sm:text-sm">FAQ</Link></li>
+              <li><a href="#" className="hover:text-accent transition-colors text-xs sm:text-sm">Size Guide</a></li>
             </ul>
+          </div>
+
+          {/* Newsletter / Additional Info */}
+          <div className="footer-col space-y-4 sm:col-span-2 lg:col-span-1">
+            <h3 className="font-semibold text-accent uppercase tracking-widest text-xs">Stay Connected</h3>
+            <p className="text-xs text-light/70 dark:text-secondary/70">
+              Subscribe to receive updates, access to exclusive deals, and more.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-2">
+              <input 
+                type="email" 
+                placeholder="Enter your email" 
+                className="bg-white/10 text-xs px-3.5 py-2.5 rounded border border-white/20 focus:outline-none focus:border-accent w-full"
+              />
+              <button className="bg-accent text-primary font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded hover:bg-light transition-colors whitespace-nowrap">
+                Join
+              </button>
+            </div>
           </div>
         </div>
 
-        <div className="border-t border-light/20 dark:border-secondary/20 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-light/60 dark:text-secondary/60">
+        {/* Bottom Bar */}
+        <div className="footer-col border-t border-light/10 dark:border-secondary/10 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-light/60 dark:text-secondary/60 gap-4 text-center sm:text-left">
           <p>&copy; {new Date().getFullYear()} LUMORA. All rights reserved.</p>
-          <div className="flex space-x-4 mt-4 md:mt-0">
+          <div className="flex space-x-6">
             <a href="#" className="hover:text-accent transition-colors">Privacy Policy</a>
             <a href="#" className="hover:text-accent transition-colors">Terms of Service</a>
           </div>
