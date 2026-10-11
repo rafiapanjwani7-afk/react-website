@@ -3,6 +3,9 @@ import { Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import ProductCard from '../components/ProductCard';
 import { animateHero, animateStaggeredCards, animateSection } from '../animations/gsapAnimations';
+import menImg from '../assets/men-img.png';
+import womenImg from '../assets/women-img.png';
+import accessoriesImg from '../assets/accessories-img.png';
 
 const Home = () => {
   const heroRef = useRef(null);
@@ -124,7 +127,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Featured Categories */}
+     {/* Featured Categories */}
       <section ref={categoriesRef} className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="text-2xl sm:text-3xl font-serif font-bold uppercase tracking-wider mb-3 text-[#230608] dark:text-[#FAF7F2]">
@@ -135,23 +138,15 @@ const Home = () => {
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {[
-            { name: 'Men', image: '/src/assets/men-img.png', link: '/shop/men' },
-            { name: 'Women', image: '/src/assets/women-img.png', link: '/shop/women' },
-            { name: 'Accessories', image: '/src/assets/accessories-img.png', link: '/shop/accessories' },
+            { name: 'Men', image: menImg, link: '/shop/men' },
+            { name: 'Women', image: womenImg, link: '/shop/women' },
+            { name: 'Accessories', image: accessoriesImg, link: '/shop/accessories' },
           ].map((cat, index) => (
             <Link key={index} to={cat.link} className="group relative h-[380px] sm:h-[420px] overflow-hidden rounded-xl shadow-md">
               <img 
                 src={cat.image} 
                 alt={cat.name} 
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                onError={(e) => {
-                  // Fallback if local image is missing
-                  e.target.src = index === 0 
-                    ? "/src/assets/men-img.png" 
-                    : index === 1 
-                    ? "/src/assets/women-img.png" 
-                    : "/src/assets/accessories-img.png";
-                }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#230608]/80 via-transparent to-transparent group-hover:from-[#230608]/90 transition-colors duration-300"></div>
               <div className="absolute inset-0 flex flex-col justify-end p-8 text-[#FAF7F2]">
