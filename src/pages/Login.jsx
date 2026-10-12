@@ -178,7 +178,7 @@ const Login = () => {
         <div className="mt-8 text-center text-sm text-neutral-500 dark:text-neutral-400 border-t border-[#E0C9B2]/20 dark:border-neutral-800 pt-6">
           Account nahi hai?{' '}
           <Link to="/signup" className="text-[#230608] dark:text-[#E0C9B2] hover:text-[#D6A172] font-semibold underline transition-colors">
-            Pehle Yahan Signup karein
+            Signup
           </Link>
         </div>
       </div>
