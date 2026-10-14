@@ -142,10 +142,10 @@ const Shop = () => {
             <Filter size={18} /> Filters &amp; Sorting
           </button>
 
-          {/* Sidebar / Filter Panel (Scrollbar Removed on Desktop) */}
+          {/* Sidebar / Filter Panel (Sticky on Desktop) */}
           <aside
             className={`fixed inset-0 z-50 bg-light dark:bg-dark p-6 transition-transform duration-300
-              lg:static lg:translate-x-0 lg:p-6 lg:w-64 lg:block lg:z-auto lg:border lg:border-muted/20 lg:rounded-2xl lg:bg-muted/5
+              lg:sticky lg:top-28 lg:self-start lg:translate-x-0 lg:p-6 lg:w-64 lg:block lg:z-auto lg:border lg:border-muted/20 lg:rounded-2xl lg:bg-muted/5
               ${isFilterOpen ? 'translate-x-0 overflow-y-auto' : '-translate-x-full lg:overflow-visible'}`}
           >
             <div className="flex justify-between items-center lg:hidden mb-6">
@@ -228,7 +228,7 @@ const Shop = () => {
 
             {filteredItems.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8">
-                {filteredItems.name ? null : filteredItems.map((product) => (
+                {filteredItems.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}
               </div>

@@ -1,36 +1,44 @@
-// import React from 'react';
-// import { useTheme } from '../context/ThemeContext';
-// import { Sun, Moon } from 'lucide-react';
 
-// const ThemeToggle = () => {
-//   const { theme, toggleTheme } = useTheme();
-
-//   return (
-//     <button
-//       onClick={toggleTheme}
-//       className="p-2 rounded-full hover:bg-muted/20 transition-colors focus:outline-none focus:ring-2 focus:ring-accent"
-//       aria-label="Toggle Theme"
-//     >
-//       {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
-//     </button>
-//   );
-// };
-
-// export default ThemeToggle;
-import React from 'react';
-import { Sun, Moon } from 'lucide-react';
-import { useTheme } from '../context/ThemeContext';
+import React from "react";
+import { Sun, Moon } from "lucide-react";
+import { useTheme } from "../context/ThemeContext";
 
 const ThemeToggle = () => {
   const { theme, toggleTheme } = useTheme();
 
+  const isDark = theme === "dark";
+
   return (
     <button
+      type="button"
       onClick={toggleTheme}
-      aria-label="Toggle theme"
-      className="p-2 rounded-full text-primary dark:text-secondary hover:text-accent transition-colors focus:outline-none"
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-pressed={isDark}
+      className="
+        inline-flex h-10 w-10 items-center justify-center
+        rounded-full border
+        transition-all duration-300
+        hover:scale-105
+        focus-visible:outline-none
+        focus-visible:ring-2
+        focus-visible:ring-[var(--accent)]
+      "
+      style={{
+        backgroundColor: "var(--bg-card)",
+        color: "var(--text-primary)",
+        borderColor: "var(--border-color)",
+      }}
     >
-      {theme === 'dark' ? <Sun size={20} className="text-accent" /> : <Moon size={20} />}
+      {isDark ? (
+        <Sun
+          size={20}
+          strokeWidth={1.8}
+          className="text-[var(--accent)]"
+        />
+      ) : (
+        <Moon size={20} strokeWidth={1.8} />
+      )}
     </button>
   );
 };

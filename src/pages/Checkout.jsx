@@ -183,6 +183,7 @@ const Checkout = () => {
                 name="address"
                 value={formData.address}
                 onChange={handleChange}
+                placeholder='enter your address'
                 className="w-full border border-[#E0C9B2]/50 dark:border-[#230608] bg-transparent px-4 py-3 text-[#230608] dark:text-[#FAF7F2] focus:outline-none focus:border-[#D6A172] transition-colors rounded"
                 required
               />
@@ -198,6 +199,7 @@ const Checkout = () => {
                   name="city"
                   value={formData.city}
                   onChange={handleChange}
+                  placeholder='enter your city'
                   className="w-full border border-[#E0C9B2]/50 dark:border-[#230608] bg-transparent px-4 py-3 text-[#230608] dark:text-[#FAF7F2] focus:outline-none focus:border-[#D6A172] transition-colors rounded"
                   required
                 />
@@ -211,6 +213,7 @@ const Checkout = () => {
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
+                  placeholder='enter your phonenumber'
                   className="w-full border border-[#E0C9B2]/50 dark:border-[#230608] bg-transparent px-4 py-3 text-[#230608] dark:text-[#FAF7F2] focus:outline-none focus:border-[#D6A172] transition-colors rounded"
                   required
                 />

@@ -4,8 +4,7 @@ const ThemeContext = createContext();
 
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState(() => {
-    const savedTheme = localStorage.getItem('lumora_theme');
-    return savedTheme || 'light';
+    return localStorage.getItem('lumora_theme') || 'light';
   });
 
   useEffect(() => {
