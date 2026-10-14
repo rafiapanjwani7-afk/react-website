@@ -176,7 +176,7 @@ const Navbar = () => {
                 to="/signup"
                 className="text-xs uppercase tracking-wider font-semibold bg-primary text-light dark:bg-secondary dark:text-dark px-4 py-2 hover:bg-accent transition-colors rounded shadow"
               >
-                Sign Up
+                Get Started
               </Link>
             </div>
           )}
@@ -241,7 +241,7 @@ const Navbar = () => {
                     onClick={() => setIsOpen(false)}
                     className="flex-1 text-center bg-primary text-light dark:bg-secondary dark:text-dark py-3 text-xs uppercase tracking-wider font-bold hover:bg-accent transition-colors rounded shadow"
                   >
-                    Sign Up
+                   SignUp
                   </Link>
                 </div>
               )}
