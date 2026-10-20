@@ -6,24 +6,26 @@ import goldenShirt from '../assets/golden-shirt.png';
 import menPaint from '../assets/menpaint2.png';
 import menShirt2 from '../assets/shirt.png';
 import fancyshirt from '../assets/shirt2.png';
+import BlazerJacket from '../assets/Blazer-Jacket.jpg'
 
 import womenDress from '../assets/partywear.png';
 import womenImg from '../assets/women-img.png';
-import wommencord from '../assets/cordset.png'
+import wommencord from '../assets/cordset.png';
 import shirt from '../assets/womentop.png';
 import whiteShirt from '../assets/whiteshirt.png';
 import partywear from '../assets/women-dress.png';
 import womendress from '../assets/womendress.png';
 import paintshirt from '../assets/womenpaintShirt.png';
 
-
 import leatherBag from '../assets/leatherbag.png';
 import bag from '../assets/leatherbag2.png';
 import sunglasses from '../assets/sunglasses.png';
 import earing from '../assets/earing2.png';
 import necklace from '../assets/necklace.png';
-import watch from '../assets/watch.png';
+// import watch from '../assets/watch.png';
+import watch from '../assets/watch2.jpg';
 import ring from '../assets/ring.png';
+import LeatherBelt from '../assets/Leather-Belt.jpg'
 
 export const products = [
   // Men
@@ -97,6 +99,15 @@ export const products = [
     image: fancyshirt,
     rating: { rate: 4.3, count: 120 },
     sizes: ['S', 'M', 'L', 'XL'],
+  },{
+    id: 'm8',
+    title: 'Tailored Blazer Jacket',
+    price: 14200,
+    category: 'Men',
+    description: 'Sharp tailored blazer designed for formal evenings and sophisticated styling.',
+    image: BlazerJacket, // ya koi bhi local men asset
+    rating: { rate: 4.9, count: 110 },
+    sizes: ['M', 'L', 'XL'],
   },
 
   // Women
@@ -113,7 +124,7 @@ export const products = [
   },
   {
     id: 'w2',
-    title: 'Designer Women Collection',
+    title: 'Designer Tailored Attire',
     price: 9200,
     category: 'Women',
     description: 'Premium tailored women attire for sleek luxury styling.',
@@ -123,10 +134,10 @@ export const products = [
   },
   {
     id: 'w3',
-    title: 'Designer Women Collection',
-    price: 9200,
+    title: 'Modern Co-ord Set',
+    price: 7800,
     category: 'Women',
-    description: 'Premium tailored women attire for sleek luxury styling.',
+    description: 'Chic two-piece co-ord set designed for effortless elegance and comfort.',
     image: wommencord,
     rating: { rate: 4.8, count: 110 },
     sizes: ['S', 'M', 'L'],
@@ -143,10 +154,10 @@ export const products = [
   },
   {
     id: 'w5',
-    title: 'Classic White Linen Blouse',
-    price: 5200,
+    title: 'Tailored Trouser & Blouse Set',
+    price: 6800,
     category: 'Women',
-    description: 'Crisp white blouse designed with subtle tailored details.',
+    description: 'Sophisticated matching blouse and pants combination for contemporary styling.',
     image: paintshirt,
     rating: { rate: 4.7, count: 130 },
     sizes: ['S', 'M', 'L'],
@@ -163,22 +174,22 @@ export const products = [
   },
   {
     id: 'w7',
-    title: 'Classic White Linen Blouse',
-    price: 5200,
+    title: 'Elegant Evening Gown',
+    price: 11500,
     category: 'Women',
-    description: 'Crisp white blouse designed with subtle tailored details.',
+    description: 'Stunning luxury gown with intricate design for high-end celebrations.',
     image: womendress,
-    rating: { rate: 4.7, count: 130 },
+    rating: { rate: 4.9, count: 140 },
     sizes: ['S', 'M', 'L'],
   },
   {
     id: 'w8',
-    title: 'Classic White Linen Blouse',
-    price: 5200,
+    title: 'Glamorous Party Wear Dress',
+    price: 10200,
     category: 'Women',
-    description: 'Crisp white blouse designed with subtle tailored details.',
+    description: 'Exquisite party wear outfit styled with premium fabrics and modern cuts.',
     image: partywear,
-    rating: { rate: 4.7, count: 130 },
+    rating: { rate: 4.8, count: 125 },
     sizes: ['S', 'M', 'L'],
   },
 
@@ -252,6 +263,16 @@ export const products = [
     description: 'Sophisticated band with sparkling gem detail and polished finish.',
     image: ring,
     rating: { rate: 4.9, count: 90 },
+    sizes: ['One Size'],
+  },
+  {
+    id: 'a8',
+    title: 'Designer Leather Belt',
+    price: 3500,
+    category: 'Accessories',
+    description: 'Classic handcrafted leather belt with a polished metallic buckle.',
+    image: LeatherBelt, // ya koi bhi local accessory asset
+    rating: { rate: 4.7, count: 95 },
     sizes: ['One Size'],
   },
 ];
